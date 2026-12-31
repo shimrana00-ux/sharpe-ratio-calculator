@@ -1,22 +1,44 @@
 # Sharpe Ratio Calculator
 
-Return per unit of volatility.
+**Return per unit of total volatility — the classic risk-adjusted performance metric.**
 
-**▶ Live app: [https://shimrana00-ux.github.io/sharpe-ratio-calculator/](https://shimrana00-ux.github.io/sharpe-ratio-calculator/)**
+[![Live Demo](https://img.shields.io/badge/Live-Demo-16a34a?style=for-the-badge)](https://shimrana00-ux.github.io/sharpe-ratio-calculator/)
+[![Free](https://img.shields.io/badge/Free-Forever-0b3d2e?style=for-the-badge)](https://shimrana00-ux.github.io/sharpe-ratio-calculator/)
+[![MIT](https://img.shields.io/badge/License-MIT-111827?style=for-the-badge)](LICENSE)
 
-Free, browser-based financial tool from **Eleanor Ridge** — part of the 200-product Eleanor Ridge catalog by Shimran Alam. No sign-up, no paywall, runs entirely in your browser.
+**[▶ Open the live tool](https://shimrana00-ux.github.io/sharpe-ratio-calculator/)**
 
-## Use it
+---
 
-1. Open the [live app](https://shimrana00-ux.github.io/sharpe-ratio-calculator/) — or open `index.html` locally in any modern browser.
-2. Enter your numbers; results update instantly.
-3. Review the on-page assumptions before interpreting outputs.
+## What it does
 
-## Catalog
+```
+Sharpe = (Portfolio Return − Risk-Free Rate) ÷ Volatility
+```
 
-- All 200 Eleanor Ridge products: https://shimrana00-ux.github.io/fin/
-- Source: https://github.com/shimrana00-ux/sharpe-ratio-calculator
+Higher is better. Annualized inputs recommended.
 
-Education only, not financial advice. No brokerage connection or trade execution.
+---
 
-Built by Shimran Alam.
+## Features
+
+- Live Sharpe calculation with insight bands (excellent / strong / acceptable / modest / negative)
+- Reset + Copy results
+- 100% client-side
+- Design System V3 UI
+
+---
+
+## Part of Eleanor Ridge
+
+One of **200 free quantitative finance tools**.  
+→ [Browse the full catalog](https://shimrana00-ux.github.io/fin/)  
+→ [Related: Sortino](https://shimrana00-ux.github.io/sortino-ratio-calculator/)
+
+## Disclaimer
+
+For education only. Not financial advice.
+
+## License
+
+MIT
