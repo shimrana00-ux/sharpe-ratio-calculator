@@ -1,24 +1,138 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sharpe Ratio Calculator — Shimran Alam</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(1000px 600px at 20% -10%,#14532d,transparent),#07110b;color:#eafff1}
-main{max-width:880px;margin:auto;padding:40px 20px}.badge{display:inline-block;padding:6px 12px;border:1px solid #2f7d4f;border-radius:999px;color:#8ef0b3;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:18px 0 10px}p{color:#b9d8c2;font-size:18px;line-height:1.6}
-.card{background:rgba(255,255,255,.06);border:1px solid rgba(142,240,179,.25);border-radius:24px;padding:26px;backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}label{font-size:13px;color:#8ef0b3;letter-spacing:.06em;text-transform:uppercase}
-input{width:100%;margin-top:8px;padding:14px;border-radius:14px;border:1px solid #2f7d4f;background:#0b1d12;color:#fff;font-size:18px}
-.out{margin-top:24px;padding:22px;border-radius:18px;background:linear-gradient(135deg,#16a34a,#065f46);text-align:center}
-.out b{font-size:clamp(30px,5vw,48px);display:block}.insight{margin-top:18px;border-left:4px solid #f5c542;padding:12px 16px;background:rgba(245,197,66,.08)}
-footer{margin-top:28px;color:#7fa58b;font-size:14px}a{color:#8ef0b3}
-</style></head><body><main>
-<span class="badge">Quant · Eleanor Ridge free tool</span><h1>Sharpe Ratio Calculator</h1><p>Return per unit of volatility.</p>
-<section class="card"><div class="grid"><div><label for="a">Return %</label><input id="a" type="number" step="any" value="12"></div><div><label for="b">Risk-free %</label><input id="b" type="number" step="any" value="4"></div><div><label for="c">Volatility %</label><input id="c" type="number" step="any" value="16"></div><div><label for="d">Years</label><input id="d" type="number" step="any" value="5"></div></div>
-<div class="out"><span>Sharpe</span><b id="result">—</b></div>
-<div class="insight"><strong>Desk note:</strong> Return without risk context is marketing.</div></section>
-<footer>Built by Shimran Alam · Free forever · Education only, not financial advice. <a href="https://shimrana00-ux.github.io/">All projects</a></footer>
-</main><script>
-const ids=['a','b','c','d'];
-function calc(){const [a,b,c,d]=ids.map(i=>parseFloat(document.getElementById(i).value)||0);
-let v; try{v=((a-b)/c);}catch(e){v=NaN}
-document.getElementById('result').textContent=isFinite(v)?v.toLocaleString(undefined,{maximumFractionDigits:2}):'—';}
-ids.forEach(i=>document.getElementById(i).addEventListener('input',calc));calc();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sharpe Ratio Calculator — Eleanor Ridge</title>
+  <meta name="description" content="Free Sharpe Ratio calculator. Measure return per unit of total volatility. Part of Eleanor Ridge — 200 free quantitative finance tools.">
+  <meta name="theme-color" content="#050d0a">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#050d0a;--border:rgba(155,216,180,0.18);--border-strong:rgba(155,216,180,0.32);--text:#f0fdf4;--text-secondary:#a7d4b8;--text-muted:#6b9b7d;--accent:#7ee2a8;--accent-soft:rgba(126,226,168,0.12);--gold:#e8c87a;--gold-soft:rgba(232,200,122,0.15);--positive:#4ade80;--negative:#f87171;--radius-sm:10px;--radius:16px;--radius-lg:24px;--radius-full:9999px;--ease:cubic-bezier(0.22,1,0.36,1);--duration:220ms}
+    *,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;min-height:100dvh;font-family:"Inter",system-ui,sans-serif;font-feature-settings:"ss01","cv11";background:radial-gradient(ellipse 90% 60% at 15% -15%,rgba(20,83,45,0.55),transparent 55%),radial-gradient(ellipse 70% 50% at 90% 10%,rgba(15,60,40,0.25),transparent 50%),var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased}
+    body::before{content:"";position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.4}
+    main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:48px 20px 80px}
+    .brand{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+    .brand::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+    h1{font-size:clamp(2rem,5.5vw,3.15rem);font-weight:800;letter-spacing:-.038em;line-height:1.05;margin:0 0 12px;background:linear-gradient(135deg,#f0fdf4,#a7d4b8);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .subtitle{font-size:1.05rem;color:var(--text-secondary);margin:0 0 36px;max-width:42ch}
+    .card{background:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 26px;backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(0,0,0,.2),0 24px 48px -12px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+    .field{display:flex;flex-direction:column;gap:7px}
+    label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary)}
+    input[type=number]{width:100%;padding:14px 16px;font-size:1.125rem;font-weight:500;font-family:inherit;color:var(--text);background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:var(--radius-sm);outline:none;transition:border-color var(--duration) var(--ease),box-shadow var(--duration) var(--ease);-moz-appearance:textfield}
+    input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none}
+    input[type=number]:hover{border-color:var(--border-strong)}input[type=number]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+    .results{margin-top:28px;padding:24px;border-radius:var(--radius);background:linear-gradient(145deg,rgba(20,83,45,.55),rgba(5,13,10,.8));border:1px solid rgba(232,200,122,.35);display:grid;gap:18px}
+    .result-label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+    .result-value{font-size:clamp(2.1rem,6vw,2.85rem);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+    .insight{padding:12px 14px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 10px 10px 0;font-size:.9rem;color:var(--text-secondary)}
+    .insight strong{color:var(--gold)}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+    button{font-family:inherit;font-size:.9rem;font-weight:600;padding:11px 18px;border-radius:var(--radius-full);cursor:pointer;transition:all var(--duration) var(--ease);border:1px solid transparent}
+    .btn-reset{background:transparent;color:var(--gold);border-color:rgba(232,200,122,.45)}.btn-reset:hover{background:var(--gold-soft)}
+    .btn-copy{background:var(--accent-soft);color:var(--accent);border-color:rgba(126,226,168,.35)}.btn-copy:hover{background:rgba(126,226,168,.2)}.btn-copy.copied{color:var(--positive)}
+    .cross{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+    .cross a{padding:8px 14px;font-size:.85rem;font-weight:500;color:var(--text-secondary);text-decoration:none;border:1px solid var(--border);border-radius:var(--radius-full);transition:all var(--duration) var(--ease)}
+    .cross a:hover{color:var(--accent);border-color:var(--border-strong);background:var(--accent-soft)}
+    .disclaimer{margin-top:22px;font-size:.82rem;color:var(--text-muted)}
+    footer{margin-top:48px;text-align:center;font-size:.8rem;color:var(--text-muted)}footer a{color:var(--accent);text-decoration:none;font-weight:500}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.card,header{animation:fadeUp .5s var(--ease) both}.card{animation-delay:.08s}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">Eleanor Ridge</div>
+      <h1>Sharpe Ratio Calculator</h1>
+      <p class="subtitle">Return per unit of total volatility. The classic risk-adjusted performance metric.</p>
+    </header>
+
+    <section class="card">
+      <div class="grid">
+        <div class="field">
+          <label for="ret">Portfolio return (%)</label>
+          <input id="ret" type="number" value="12" step="any" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="rf">Risk-free rate (%)</label>
+          <input id="rf" type="number" value="4" step="any" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="vol">Volatility (%)</label>
+          <input id="vol" type="number" value="16" step="any" min="0" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="yrs">Years (optional)</label>
+          <input id="yrs" type="number" value="5" step="any" min="0" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="results" role="status" aria-live="polite">
+        <div>
+          <div class="result-label">Sharpe Ratio</div>
+          <div class="result-value" id="sharpe">—</div>
+        </div>
+        <div class="insight" id="insight">
+          <strong>Insight:</strong> Enter return, risk-free rate and volatility.
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-reset" id="reset">Reset inputs</button>
+        <button type="button" class="btn-copy" id="copy">Copy results</button>
+      </div>
+
+      <p class="disclaimer">For education only — not financial advice. Higher Sharpe is better. Annualized inputs recommended.</p>
+    </section>
+
+    <nav class="cross" aria-label="Related tools">
+      <a href="https://shimrana00-ux.github.io/sortino-ratio-calculator/">Sortino</a>
+      <a href="https://shimrana00-ux.github.io/roic-calculator/">ROIC</a>
+      <a href="https://shimrana00-ux.github.io/wacc-calculator/">WACC</a>
+      <a href="https://shimrana00-ux.github.io/fin/">All 200 tools</a>
+    </nav>
+
+    <footer>
+      Free tool by <a href="https://github.com/shimrana00-ux">Eleanor Ridge</a> ·
+      <a href="https://github.com/shimrana00-ux/sharpe-ratio-calculator">Source</a> · MIT License
+    </footer>
+  </main>
+
+  <script>
+    (function(){
+      const $=id=>document.getElementById(id);
+      const n=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:0};
+      const defaults={ret:"12",rf:"4",vol:"16",yrs:"5"};
+
+      function calc(){
+        const ret=n("ret"), rf=n("rf"), vol=n("vol");
+        const sharpe = vol>0 ? (ret-rf)/vol : NaN;
+        $("sharpe").textContent = Number.isFinite(sharpe) ? sharpe.toLocaleString(undefined,{maximumFractionDigits:2}) : "—";
+
+        let msg="";
+        if(!Number.isFinite(sharpe)) msg="<strong>Insight:</strong> Volatility must be positive.";
+        else if(sharpe>=2) msg="<strong>Insight:</strong> Excellent risk-adjusted performance. Rare and highly desirable.";
+        else if(sharpe>=1) msg="<strong>Insight:</strong> Strong Sharpe. Good compensation for the volatility taken.";
+        else if(sharpe>=0.5) msg="<strong>Insight:</strong> Acceptable. Many active strategies live in this range.";
+        else if(sharpe>0) msg="<strong>Insight:</strong> Modest. Return is only barely compensating for risk.";
+        else msg="<strong>Insight:</strong> Negative Sharpe — the strategy underperformed the risk-free rate on a volatility-adjusted basis.";
+        $("insight").innerHTML=msg;
+      }
+
+      ["ret","rf","vol","yrs"].forEach(id=>$(id).addEventListener("input",calc));
+      $("reset").onclick=()=>{Object.entries(defaults).forEach(([k,v])=>$(k).value=v);calc()};
+      $("copy").onclick=async()=>{
+        const t=`Sharpe Ratio: ${$("sharpe").textContent}`;
+        try{await navigator.clipboard.writeText(t);const b=$("copy");b.textContent="Copied";b.classList.add("copied");setTimeout(()=>{b.textContent="Copy results";b.classList.remove("copied")},1600)}catch(e){}
+      };
+      calc();
+    })();
+  </script>
+</body>
+</html>
